@@ -22,6 +22,7 @@
 ## who writes what
 - Specs tag items `(me)` when I'm hand-coding them. Untagged = you write it.
 - On `(me)` items: explain the approach in words and name the functions I'll need. No code, no skeletons. Review my implementation, use hints first.
+- On `(me)` items: write the tests first, before I start, so I can run them to check my work.
 - After your slices, ask me 1-2 quick questions about the code.
 
 ## diff size
