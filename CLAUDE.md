@@ -14,6 +14,8 @@
 - Work one slice at a time. A feature is split into slices that fit the diff size below.
 - After each slice, tick it off in the spec and add any decisions I made.
 - Every plan lists the decisions I need to make, with options and tradeoffs.
+- Every plan gives exact function signatures (tests-first depends on them) and a short
+  review focus: up to 5 inputs/conditions the spec implies but no test covers yet, each with the test that will.
 - For anything non-trivial and real design decisions, don't pick for me. Make me pick.
 - Small stuff like naming or file placement, just choose.
 - After each change, show evidence: test output, the commands you ran, and code snippets.
@@ -25,12 +27,23 @@
 - On `(me)` items: write the tests first, before I start, so I can run them to check my work.
 - After your slices, ask me 1-2 quick questions about the code.
 
+## testing (tdd)
+- Red before green, every slice. On `(me)` slices my first step is the function signature with an empty body, so `go test` fails for real (not a compile error). On your slices, show me the failing run before writing the code.
+- Name the break: before writing a test, say what bug would make it fail. Can't name one = don't write it.
+- Mutation check before calling a slice done: imagine breaking the code (wrong constant, skipped branch, empty return). At least one test must fail for each.
+- Expected values are hand-written literals, never computed by the code under test. Prefer table-driven tests.
+- Test behavior, not wording or settings (no tests on exact error text or a tunable constant's value).
+
 ## diff size
 - Backend: one function or ~50 lines per change. Max 150.
   If more, explain why and wait for approval.
 - Tests: max 200 lines. If more, explain why.
 - Frontend can go bigger, but never touch backend files during
   frontend work without asking.
+
+## code style
+- Write plain, idiomatic code that's easy to read. I have to understand and maintain it.
+  No clever tricks to save lines. Small named functions over packed loops.
 
 ## comments
 - One short high-level comment above a function or block when the what or why
@@ -40,6 +53,13 @@
 - Flag unfamiliar patterns or libraries with a one-line explanation.
 - When something breaks, give me a hint first so I can figure out the reason myself.
   Only fix it if I say "just fix it".
+
+## superpowers
+- If a superpowers skill conflicts with CLAUDE.md, CLAUDE.md wins.
+- Use: test-driven-development, systematic-debugging (as hints, per "help me learn"),
+  verification-before-completion. Context/usage cost is fine if they help.
+- Don't use: brainstorming, writing-plans, executing-plans, subagent-driven-development,
+  using-git-worktrees, finishing-a-development-branch. My specs/ + plan workflow replaces them.
 
 ## always protect
 - Server is authoritative. Client never gets a word it hasn't solved.
