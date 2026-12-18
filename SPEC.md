@@ -61,8 +61,7 @@ skill wins over time, but anyone can steal a round with a good trap. every featu
 
 ## solo
 
-- unlimited: random words, streak + best streak, stats if logged in
-- "challenge a friend" link after a round to send them the same word
+- playing alone = dueling a bot, no separate unlimited mode
 
 ## stack
 
@@ -78,6 +77,8 @@ skill wins over time, but anyone can steal a round with a good trap. every featu
 ## keep it original
 
 - own name, own colors, own layout, own word list
+- the trap is the game. if a feature works the same without it, rethink it or cut it
+- never name or compare to other word games in copy
 - word list built from ENABLE + frequency data, cleaned by hand. not generated
 - real words people know, but trappy ones (clusters like _ATCH, double letters, weird combos like JAZZY/KNACK)
 - no super obscure stuff (if it doesn't feel english it's out), tune the frequency cutoff by playtesting
@@ -97,13 +98,25 @@ skill wins over time, but anyone can steal a round with a good trap. every featu
 - [ ] nickname only, no accounts
 - [ ] frontend in react from day one, only v0 screens, no polish
 
+design constraints (not features):
+
+- players behind a Player interface, so bots plug in later
+- match rules in one config struct (rounds, etc.), so a new setting is one new field
+- log metrics from day one: anon token per player, games played, returning players
+
 ## v1
 
+ship one at a time (frontend included), post each as an update. ordered by impact.
+
+- [ ] starter bot: simple solver + trap picks, roster stored as data (name, emoji, rating, trap style, emote lines), corner profile card
+- [ ] preset emotes (no free text)
+- [ ] skippable tutorial vs the easiest bot, shown once (local flag)
+- [ ] share card (leads with the trap, no colored grid) + invite link, instant rematch + head-to-head record
 - [ ] rooms + lobby
 - [ ] duel + points, best of 3/5/8
-- [ ] sudden death
 - [ ] spectate
 - [ ] skip votes + disconnects
-- [ ] unlimited
-- [ ] accounts (optional)
-- [ ] frontend
+- [ ] sudden death
+- [ ] accounts (optional, last)
+
+before public launch: load test with bots, stranger test on the name

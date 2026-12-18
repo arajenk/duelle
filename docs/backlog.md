@@ -3,26 +3,35 @@
 ## later
 
 - sudden death skull animation
-- bots (easy → hard), ladder with a boss bot
+- bot ladder with ratings, personalities, boss dragon with phases
 - bots have two dials: how well they solve and how mean they trap
+- bot lines generated offline, hand-curated, never live LLM calls
+- call your shot: part of the game, not a room setting. you never have to call, but everyone can. after your first guess call "5 or less", "4 or less" or "3 or less"
+  - win the round = 5. hit your call: 5 or less = +1, 4 or less = +2, 3 or less = +4. no call = 0
+  - miss = +1 to whoever trapped you. that's the reason to call: you're betting their trap won't stop you
+  - most points wins the match. numbers are guesses, test by hand in v0
+  - calls are shown live, so everyone knows what you're going for. no slowdown or effects, the hype comes from the players
+  - match only ends early if the trailing player can't catch up even with the best call
 - game review (grade each guess)
-- ghosts: every run saves guess + colors + time, race your own best / friends / randoms
+- replays/ghosts: every run saves guess + colors + time, race your own best / friends / randoms
 - challenge a friend link = they race your ghost
-- async challenges
+- async traps: send a friend a trap by link, they solve it whenever and send one back
 - friends: recent players first, then friend codes
-- modifiers (host toggles): random opener (same opener for everyone when compared, random in solo)
-- daily rework: community trap — after the daily you pick tomorrow's word from 3, most picked wins
-- if nobody votes, duellebot sets it. hide vote count until it's big
+- opener modes as a room setting: off / random (same for both) / pick from 3
 - progression: xp, medieval titles (peasant → squire → knight → lord → king), cosmetic unlocks only, nothing pay to win
-- share cards after matches ("arajen trapped me with BATCH 💀")
+- stream mode (chat joins the room)
+- weekly leaderboard, unlockable emotes, seasonal themes (valentine's, halloween)
+- cosmetics monetization (needs accounts)
 - discord activity
 - match history, achievements, suggestion box
 
 ## maybe
 
 - gauntlet (not sold on it)
-- random matchmaking if lobbies are ever busy
-- ranked if it somehow blows up
+- veto in the trap pick, match tokens (only if depth is needed)
+- ranked/matchmaking only with a consistent player base, bot fallback after ~10s
+- community trap: everyone votes on tomorrow's word from 3 (needs a big player base, feels like a plain daily)
+- daily bot duel: same bot + same traps for everyone that day
 
 ## not doing
 
@@ -32,4 +41,4 @@
 - hard mode
 - plain daily
 - draft mode
-- mirror mode (that's just head-to-head wordle)
+- mirror mode (both solve the same word, no trap = not duelle)
