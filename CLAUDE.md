@@ -11,7 +11,7 @@
 ## workflow
 - New feature: draft specs/<feature>.md from SPEC.md (what + decisions, short), with me leading. I approve it before any planning.
 - Then plan first from the spec (how: files, functions, order). Wait for my approval. Never implement straight from "implement X".
-- Work one slice at a time. A feature is split into slices that fit the diff size below.
+- Work one slice at a time. Within a slice, stop at the checkpoints in diff size below.
 - After each slice, tick it off in the spec and add any decisions I made.
 - Every plan lists the decisions I need to make, with options and tradeoffs.
 - Every plan gives exact function signatures (tests-first depends on them) and a short
@@ -25,7 +25,9 @@
 - Specs tag items `(me)` when I'm hand-coding them. Untagged = you write it.
 - On `(me)` items: explain the approach in words and name the functions I'll need. No code, no skeletons. Review my implementation, use hints first.
 - On `(me)` items: write the tests first, before I start, so I can run them to check my work.
-- After your slices, ask me 1-2 quick questions about the code.
+- At each checkpoint in your slices, ask me 1-2 quick questions about the chunk I just read.
+  If I miss one, hint until I get it, then bring it back in a later quiz.
+- My own questions about the code: answer fully, no hints.
 
 ## testing (tdd)
 - Red before green, every slice. On `(me)` slices my first step is the function signature with an empty body, so `go test` fails for real (not a compile error). On your slices, show me the failing run before writing the code.
@@ -35,9 +37,14 @@
 - Test behavior, not wording or settings (no tests on exact error text or a tunable constant's value).
 
 ## diff size
-- Backend: one function or ~50 lines per change. Max 150.
-  If more, explain why and wait for approval.
-- Tests: max 200 lines. If more, explain why.
+- These are review checkpoints, not slice sizes. A slice can span several
+  checkpoints: write a chunk, stop so I can read it, quiz me, then continue the slice.
+- Stop at a natural seam (a chunk of 2-3 functions, tests green or red), never mid-function.
+  Line counts are a rough guide, not a hard stop.
+- My `(me)` slices: check in around ~50 lines. Max 150.
+- Your backend slices: check in around ~100 lines. Max 200.
+- Going past the max in one go: explain why and wait for approval.
+- Tests: max 200 lines per checkpoint. If more, explain why.
 - Frontend can go bigger, but never touch backend files during
   frontend work without asking.
 
