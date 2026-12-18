@@ -109,9 +109,9 @@ design constraints (not features):
 ship one at a time (frontend included), post each as an update. ordered by impact.
 
 - [ ] starter bot: simple solver + trap picks, roster stored as data (name, emoji, rating, trap style, emote lines), corner profile card
-- [ ] preset emotes (no free text)
-- [ ] skippable tutorial vs the easiest bot, shown once (local flag)
 - [ ] share card (leads with the trap, no colored grid) + invite link, instant rematch + head-to-head record
+- [ ] preset emotes (no free text)
+- [ ] optional tutorial vs the easiest bot: first visit asks "want a quick tutorial? (recommended)" yes / no, asked once (local flag). one quick round: pick a trap, solve, reveal. anything else (like calls) is a one-line tip the first time it comes up
 - [ ] rooms + lobby
 - [ ] duel + points, best of 3/5/8
 - [ ] spectate
