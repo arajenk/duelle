@@ -65,9 +65,9 @@ skill wins over time, but anyone can steal a round with a good trap. every featu
 
 ## stack
 
-- go backend (writing this myself, practice for burrow)
+- go backend 
 - websockets, postgres
-- react + vite + tailwind frontend
+- polished react + vite + tailwind frontend using claude code skills
 - move to burrow when possible, figure out backend hosting when that bridge needs to be crossed
 - modes as an interface so adding new ones doesn't mean rewriting stuff
 - backend uses correct / present / absent, frontend decides colors
@@ -89,14 +89,14 @@ skill wins over time, but anyone can steal a round with a good trap. every featu
 - free, no ads. cosmetics/supporter tier only if real players show up
 
 ## v0
-
+- check specs/v0.md for more info
 - [ ] score + validate
 - [ ] word lists
 - [ ] 1v1 only, room code
 - [ ] trap words
 - [ ] best of 5, fewest guesses wins
 - [ ] nickname only, no accounts
-- [ ] frontend in react from day one, only v0 screens, no polish
+- [ ] frontend in react from day one, with v0 screens
 
 design constraints (not features):
 
@@ -117,6 +117,6 @@ ship one at a time (frontend included), post each as an update. ordered by impac
 - [ ] spectate
 - [ ] skip votes + disconnects
 - [ ] sudden death
-- [ ] accounts (optional, last)
+- [ ] accounts 
 
 before public launch: load test with bots, stranger test on the name
